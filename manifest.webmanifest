@@ -1,0 +1,17 @@
+{
+  "id": "./",
+  "name": "Marburas",
+  "short_name": "Marburas",
+  "description": "Tulis ceritamu. Temukan orang yang sefrekuensi.",
+  "lang": "id",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#F4FCFA",
+  "theme_color": "#7FDDD0",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

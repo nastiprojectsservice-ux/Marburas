@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Marburas</title>
+<meta name="theme-color" content="#7FDDD0">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;700;800&display=swap">
+<style>
+:root{--ink:#0F2E2C;--mint:#7FDDD0;--soft:#D5F4EF;--bg:#F4FCFA;--mute:#4A6664;--sun:#FFE66D;--err:#B3261E;color-scheme:light}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 16px/1.5 'Plus Jakarta Sans',system-ui,sans-serif;
+  padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+main{max-width:480px;margin:0 auto;padding:24px 20px 48px}
+.layar{display:flex;flex-direction:column;gap:14px}
+.layar[hidden],[hidden]{display:none!important}
+h1,h2,p{margin:0}
+h1{font-size:44px;line-height:1.1;font-weight:800}
+h2{font-size:28px;line-height:1.15;font-weight:800}
+.muted{color:var(--mute)}
+.logo{width:96px;height:96px;margin:32px 0 8px;border-radius:32px;background:var(--mint);border:2px solid var(--ink);
+  box-shadow:6px 6px 0 var(--ink);transform:rotate(-6deg);display:grid;place-items:center;font-size:56px;font-weight:800}
+label{display:flex;flex-direction:column;gap:6px;font-weight:700;font-size:13px}
+input,textarea{width:100%;border:2px solid var(--ink);border-radius:16px;padding:0 16px;font:500 16px 'Plus Jakarta Sans',system-ui,sans-serif;background:#fff;color:var(--ink)}
+input{height:52px}
+textarea{min-height:96px;padding:12px 16px;resize:vertical}
+button{min-height:48px;padding:0 18px;border:2px solid var(--ink);border-radius:999px;background:var(--mint);color:var(--ink);
+  font:700 15px 'Plus Jakarta Sans',system-ui,sans-serif;cursor:pointer}
+button.putih{background:#fff}
+button.sun{background:var(--sun)}
+button:disabled{opacity:.55;cursor:progress}
+:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.kartu{background:var(--mint);border:2px solid var(--ink);border-radius:28px;padding:20px;display:flex;flex-direction:column;gap:8px}
+.avatar{width:80px;height:80px;border-radius:50%;background:var(--sun);border:2px solid var(--ink);display:grid;place-items:center;font-size:32px;font-weight:800}
+.stat{display:flex;gap:10px}
+.stat div{flex:1;background:#fff;border:2px solid var(--ink);border-radius:18px;padding:10px;text-align:center;font-size:12px}
+.stat b{display:block;font-size:22px;font-weight:800}
+.form{background:#fff;border:2px solid var(--ink);border-radius:24px;padding:16px;display:flex;flex-direction:column;gap:12px;box-shadow:4px 4px 0 var(--ink)}
+#pesan{position:fixed;left:16px;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));max-width:448px;margin:0 auto;z-index:5;
+  padding:14px 16px;border:2px solid var(--ink);border-radius:16px;background:var(--soft);font-weight:700}
+#pesan.galat{background:#fff;color:var(--err);border-color:var(--err)}
+@media (prefers-reduced-motion:no-preference){.layar:not([hidden]){animation:masuk .25s ease-out}@keyframes masuk{from{opacity:0}to{opacity:1}}}
+</style>
+</head>
+<body>
+<main>
+
+<section id="siap" class="layar"><p class="muted">Memuat…</p></section>
+
+<section id="masuk" class="layar" hidden>
+  <div class="logo" aria-hidden="true">M</div>
+  <h1>Marburas</h1>
+  <p class="muted">Tulis ceritamu. Temukan orang yang sefrekuensi.</p>
+  <form id="formMasuk" class="layar" novalidate>
+    <label id="barisNama" hidden>Nama<input id="nama" autocomplete="name" maxlength="50"></label>
+    <label>Email<input id="email" type="email" autocomplete="email" inputmode="email" placeholder="kamu@email.com"></label>
+    <label>Kata sandi<input id="sandi" type="password" autocomplete="current-password" placeholder="Minimal 8 karakter"></label>
+    <button id="kirim" type="submit">Masuk</button>
+  </form>
+  <button id="ganti" class="sun" type="button">Belum punya akun? Daftar</button>
+</section>
+
+<section id="profil" class="layar" hidden>
+  <div class="kartu">
+    <div class="avatar" id="inisial" aria-hidden="true"></div>
+    <h2 id="tNama"></h2>
+    <p id="tUser" style="font-weight:700"></p>
+    <p id="tProfesi"></p>
+    <p id="tBio"></p>
+  </div>
+  <div class="stat">
+    <div><b id="nTulisan">0</b>Tulisan</div>
+    <div><b id="nPengikut">0</b>Pengikut</div>
+    <div><b id="nMengikuti">0</b>Mengikuti</div>
+  </div>
+  <form id="formProfil" class="form" novalidate>
+    <h2 style="font-size:20px">Ubah profil</h2>
+    <label>Nama<input id="eNama" maxlength="50" autocomplete="name"></label>
+    <label>Username<input id="eUser" maxlength="30" autocapitalize="none" autocomplete="username"></label>
+    <label>Profesi atau hobi<input id="eProfesi" maxlength="50"></label>
+    <label>Bio<textarea id="eBio" maxlength="200"></textarea></label>
+    <button id="simpan" type="submit">Simpan profil</button>
+  </form>
+  <button id="keluar" class="putih" type="button">Keluar</button>
+</section>
+
+</main>
+<div id="pesan" role="status" aria-live="polite" hidden></div>
+
+<script src="config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.js"></script>
+<script>
+const $ = id => document.getElementById(id);
+const CFG = window.MARBURAS || {};
+
+function tampil(id){ document.querySelectorAll('.layar').forEach(s => { if (s.tagName === 'SECTION') s.hidden = s.id !== id; }); }
+function toast(teks, galat){
+  const t = $('pesan'); clearTimeout(toast.k);
+  t.textContent = teks || ''; t.className = galat ? 'galat' : ''; t.hidden = !teks;
+  if (teks) toast.k = setTimeout(() => { t.hidden = true; }, 5000);
+}
+function terjemah(e){
+  const m = (e && e.message) || '';
+  if (/invalid login/i.test(m)) return 'Email atau kata sandi salah.';
+  if (/already registered/i.test(m)) return 'Email ini sudah terdaftar. Coba masuk.';
+  if (/valid email|invalid format/i.test(m)) return 'Format email belum benar.';
+  if (/rate limit/i.test(m)) return 'Terlalu banyak percobaan. Tunggu sebentar lalu coba lagi.';
+  if (/fetch|network/i.test(m)) return 'Tidak ada koneksi. Periksa internetmu.';
+  if (e && e.code === '23505') return 'Username ini sudah dipakai.';
+  if (e && e.code === '23514') return 'Isi profil belum sesuai aturan.';
+  return m || 'Terjadi kesalahan. Coba lagi.';
+}
+async function sibuk(tombol, aksi){
+  tombol.disabled = true;
+  try { await aksi(); } catch (e) { toast(terjemah(e), true); } finally { tombol.disabled = false; }
+}
+
+if (!CFG.url || CFG.url.includes('PROJECT_ID') || !window.supabase) {
+  tampil('siap');
+  $('siap').innerHTML = '<h2>Belum siap</h2><p class="muted">Isi URL dan publishable key Supabase di file config.js, lalu muat ulang.</p>';
+} else {
+  const db = window.supabase.createClient(CFG.url, CFG.key);
+  let daftar = false, uidAktif = null, profil = null;
+
+  $('ganti').addEventListener('click', () => {
+    daftar = !daftar;
+    $('barisNama').hidden = !daftar;
+    $('kirim').textContent = daftar ? 'Daftar' : 'Masuk';
+    $('ganti').textContent = daftar ? 'Sudah punya akun? Masuk' : 'Belum punya akun? Daftar';
+    $('sandi').autocomplete = daftar ? 'new-password' : 'current-password';
+  });
+
+  $('formMasuk').addEventListener('submit', ev => {
+    ev.preventDefault();
+    const email = $('email').value.trim(), sandi = $('sandi').value, nama = $('nama').value.trim();
+    if (!email || !sandi) return toast('Isi email dan kata sandi.', true);
+    if (daftar && !nama) return toast('Nama wajib diisi.', true);
+    if (daftar && sandi.length < 8) return toast('Kata sandi minimal 8 karakter.', true);
+    sibuk($('kirim'), async () => {
+      if (daftar) {
+        const { data, error } = await db.auth.signUp({ email, password: sandi, options: { data: { full_name: nama } } });
+        if (error) throw error;
+        if (!data.session) toast('Akun dibuat. Cek emailmu untuk konfirmasi, lalu masuk.');
+      } else {
+        const { error } = await db.auth.signInWithPassword({ email, password: sandi });
+        if (error) throw error;
+      }
+      $('sandi').value = '';
+    });
+  });
+
+  function isiProfil(p){
+    profil = p;
+    $('inisial').textContent = (p.nama || '?').trim().charAt(0).toUpperCase();
+    $('tNama').textContent = p.nama;
+    $('tUser').textContent = '@' + p.username;
+    $('tProfesi').textContent = p.profesi || '';
+    $('tBio').textContent = p.bio || 'Belum ada bio. Ceritakan sedikit tentangmu di bawah.';
+    $('eNama').value = p.nama; $('eUser').value = p.username;
+    $('eProfesi').value = p.profesi || ''; $('eBio').value = p.bio || '';
+  }
+
+  async function muatProfil(uid){
+    const { data, error } = await db.from('profiles').select('id,username,nama,bio,profesi').eq('id', uid).single();
+    if (error) throw error;
+    isiProfil(data);
+    const hit = (t, kolom) => db.from(t).select(kolom, { count: 'exact', head: true });
+    const [a, b, c] = await Promise.all([
+      hit('posts', 'id').eq('author_id', uid).eq('status', 'terbit'),
+      hit('follows', 'follower_id').eq('following_id', uid),
+      hit('follows', 'following_id').eq('follower_id', uid)
+    ]);
+    $('nTulisan').textContent = a.count ?? 0;
+    $('nPengikut').textContent = b.count ?? 0;
+    $('nMengikuti').textContent = c.count ?? 0;
+  }
+
+  $('formProfil').addEventListener('submit', ev => {
+    ev.preventDefault();
+    const nama = $('eNama').value.trim(), username = $('eUser').value.trim().toLowerCase();
+    if (!nama) return toast('Nama wajib diisi.', true);
+    if (!/^[a-z0-9_]{3,30}$/.test(username)) return toast('Username 3-30 karakter: huruf kecil, angka, atau _.', true);
+    sibuk($('simpan'), async () => {
+      const baru = { nama, username, profesi: $('eProfesi').value.trim() || null, bio: $('eBio').value.trim() };
+      const { error } = await db.from('profiles').update(baru).eq('id', profil.id);
+      if (error) throw error;
+      isiProfil({ ...profil, ...baru });
+      toast('Profil tersimpan.');
+    });
+  });
+
+  $('keluar').addEventListener('click', () => sibuk($('keluar'), async () => {
+    const { error } = await db.auth.signOut(); if (error) throw error;
+  }));
+
+  // Jangan memanggil Supabase langsung di dalam callback ini, makanya pakai setTimeout
+  db.auth.onAuthStateChange((_event, session) => {
+    setTimeout(async () => {
+      if (!session) { uidAktif = null; profil = null; tampil('masuk'); return; }
+      if (session.user.id === uidAktif) return;
+      uidAktif = session.user.id;
+      tampil('profil');
+      try { await muatProfil(uidAktif); }
+      catch (e) { toast(terjemah(e), true); }
+    }, 0);
+  });
+}
+
+if ('serviceWorker' in navigator) window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js'));
+</script>
+</body>
+</html>
