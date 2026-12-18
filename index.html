@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Marburas</title>
-<meta name="theme-color" content="#7FDDD0">
+<meta name="theme-color" content="#16756C">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png">
-<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;700;800&display=swap">
 <style>
-:root{--ink:#0F2E2C;--mint:#7FDDD0;--soft:#D5F4EF;--bg:#F4FCFA;--mute:#4A6664;--sun:#FFE66D;--err:#B3261E;color-scheme:light}
+:root{--ink:#0C3B36;--mint:#16756C;--deep:#105E58;--soft:#D6EEE8;--bg:#F1F9F7;--mute:#46665F;--sun:#D6EEE8;--err:#B3261E;color-scheme:light}
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:500 16px/1.5 'Plus Jakarta Sans',system-ui,sans-serif;
@@ -26,26 +26,25 @@ h3{font-size:20px;line-height:1.25;font-weight:800}
 .muted{color:var(--mute)}
 .baris{display:flex;align-items:center;gap:10px}
 .baris.rata{justify-content:space-between}
-.logo{width:96px;height:96px;margin:32px 0 8px;border-radius:32px;background:var(--mint);border:2px solid var(--ink);
-  box-shadow:6px 6px 0 var(--ink);transform:rotate(-6deg);display:grid;place-items:center;font-size:56px;font-weight:800}
+.logo{width:96px;height:96px;margin:32px 0 8px;border-radius:22%;box-shadow:6px 6px 0 var(--ink)}
 label{display:flex;flex-direction:column;gap:6px;font-weight:700;font-size:13px}
 input,textarea,select{width:100%;border:2px solid var(--ink);border-radius:16px;padding:0 16px;font:500 16px 'Plus Jakarta Sans',system-ui,sans-serif;background:#fff;color:var(--ink)}
 input,select{height:52px}
 textarea{min-height:96px;padding:12px 16px;resize:vertical}
-button{min-height:48px;padding:0 18px;border:2px solid var(--ink);border-radius:999px;background:var(--mint);color:var(--ink);
+button{min-height:48px;padding:0 18px;border:2px solid var(--ink);border-radius:999px;background:var(--mint);color:#fff;
   font:700 15px 'Plus Jakarta Sans',system-ui,sans-serif;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px}
-button.putih{background:#fff}
-button.sun{background:var(--sun)}
+button.putih{background:#fff;color:var(--ink)}
+button.sun{background:var(--sun);color:var(--ink)}
 button.kecil{min-height:44px;padding:0 14px;font-size:13px}
-button.polos{border:0;background:none;text-decoration:underline;font-weight:700;min-height:44px;padding:0 6px}
+button.polos{border:0;background:none;text-decoration:underline;color:var(--ink);font-weight:700;min-height:44px;padding:0 6px}
 button:disabled{opacity:.55;cursor:progress}
 :focus-visible{outline:3px solid var(--ink);outline-offset:2px}
 .chips{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 6px;margin:0 -2px}
 .chips button{flex:none}
-.chips button[aria-pressed=true]{background:var(--ink);color:#fff}
-.kartu{background:var(--mint);border:2px solid var(--ink);border-radius:28px;padding:20px;display:flex;flex-direction:column;gap:8px}
+.chips button[aria-pressed=true]{background:var(--mint);color:#fff}
+.kartu{background:linear-gradient(135deg,#1B8B7C,#105E58);color:#fff;border:2px solid var(--ink);border-radius:28px;padding:20px;display:flex;flex-direction:column;gap:8px}
 .avatar{width:80px;height:80px;border-radius:50%;background:var(--sun);border:2px solid var(--ink);display:grid;place-items:center;font-size:32px;font-weight:800}
-.avatar.k{width:36px;height:36px;flex:none;font-size:15px;background:var(--mint)}
+.avatar.k{width:36px;height:36px;flex:none;font-size:15px;background:var(--soft)}
 .stat{display:flex;gap:10px}
 .stat div{flex:1;background:#fff;border:2px solid var(--ink);border-radius:18px;padding:10px;text-align:center;font-size:12px}
 .stat b{display:block;font-size:22px;font-weight:800}
@@ -56,7 +55,7 @@ details.form[open] summary{margin-bottom:12px}
 .post.alt{background:var(--soft)}
 .post .judul{font-size:19px;font-weight:800;line-height:1.25}
 .post .cuplikan{color:var(--mute);font-size:14px;line-height:1.6;overflow-wrap:anywhere}
-.label{align-self:flex-start;background:var(--sun);border-radius:999px;padding:2px 12px;font-weight:700;font-size:12px}
+.label{align-self:flex-start;background:var(--sun);border:1.5px solid var(--ink);border-radius:999px;padding:2px 12px;font-weight:700;font-size:12px}
 .isi{font-size:17px;line-height:1.75;white-space:pre-wrap;overflow-wrap:anywhere}
 .komen{background:var(--soft);border-radius:20px;padding:12px 14px;display:flex;flex-direction:column;gap:2px;overflow-wrap:anywhere}
 #judulTulis{border:0;border-bottom:3px solid var(--mint);border-radius:0;background:transparent;height:56px;font-size:22px;font-weight:800;padding:0}
@@ -65,7 +64,7 @@ nav{position:fixed;left:0;right:0;bottom:0;z-index:4;background:var(--bg);border
   padding:10px 16px calc(10px + env(safe-area-inset-bottom))}
 nav div{max-width:480px;margin:0 auto;display:flex;gap:10px}
 nav button{flex:1;background:#fff;padding:0}
-nav button[aria-current=page]{background:var(--mint)}
+nav button[aria-current=page]{background:var(--soft);box-shadow:0 0 0 2px var(--mint)}
 #pesan{position:fixed;left:16px;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));max-width:448px;margin:0 auto;z-index:6;
   padding:14px 16px;border:2px solid var(--ink);border-radius:16px;background:var(--soft);font-weight:700}
 body[data-nav] #pesan{bottom:calc(96px + env(safe-area-inset-bottom))}
@@ -82,7 +81,7 @@ dialog form{display:flex;flex-direction:column;gap:12px}
 <section id="siap"><p class="muted">Memuat…</p></section>
 
 <section id="masuk" hidden>
-  <div class="logo" aria-hidden="true">M</div>
+  <img class="logo" src="icon-512.png" alt="" width="96" height="96">
   <h1>Marburas</h1>
   <p class="muted">Tulis ceritamu. Temukan orang yang sefrekuensi.</p>
   <form id="formMasuk" novalidate style="display:flex;flex-direction:column;gap:14px">
