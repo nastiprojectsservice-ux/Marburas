@@ -340,7 +340,7 @@ if (!CFG.url || CFG.url.includes('PROJECT_ID') || !window.supabase) {
     const tok = tl.tok;
     $('lagi').hidden = true; $('kosong').hidden = true;
     let q = db.from('posts')
-      .select('id,judul,isi,kategori,terbit_at,author_id,profiles(nama,username),likes(count),comments(count)')
+      .select('id,judul,isi,kategori,terbit_at,author_id,profiles!author_id(nama,username),likes(count),comments(count)')
       .eq('status', 'terbit').order('terbit_at', { ascending: false })
       .range(tl.page * 10, tl.page * 10 + 9);
     if (KAT.includes(tl.filter)) q = q.eq('kategori', tl.filter);
@@ -412,11 +412,14 @@ if (!CFG.url || CFG.url.includes('PROJECT_ID') || !window.supabase) {
     const c = $('detail');
     c.replaceChildren(h('p', { class: 'muted' }, 'Memuat…'));
     const { data: p, error } = await db.from('posts')
-      .select('id,judul,isi,kategori,status,terbit_at,author_id,profiles(id,nama,username)').eq('id', id).single();
-    if (error) { c.replaceChildren(h('p', {}, 'Tulisan tidak ditemukan atau sudah dihapus.'), h('button', { class: 'putih', onclick: () => history.back() }, 'Kembali')); return; }
+      .select('id,judul,isi,kategori,status,terbit_at,author_id,profiles!author_id(id,nama,username)').eq('id', id).single();
+    if (error) {
+      if (error.code !== 'PGRST116') throw error;
+      c.replaceChildren(h('p', {}, 'Tulisan tidak ditemukan atau sudah dihapus.'), h('button', { class: 'putih', onclick: () => history.back() }, 'Kembali')); return;
+    }
     const [lk, kom, ik] = await Promise.all([
       db.from('likes').select('user_id', { count: 'exact' }).eq('post_id', id),
-      db.from('comments').select('id,isi,created_at,author_id,profiles(nama,username)').eq('post_id', id).order('created_at'),
+      db.from('comments').select('id,isi,created_at,author_id,profiles!author_id(nama,username)').eq('post_id', id).order('created_at'),
       p.author_id === uid ? { data: null } : db.from('follows').select('follower_id').eq('follower_id', uid).eq('following_id', p.author_id)
     ]);
     const milik = p.author_id === uid;
@@ -458,7 +461,7 @@ if (!CFG.url || CFG.url.includes('PROJECT_ID') || !window.supabase) {
       const isi = inKom.value.trim(); if (!isi) return;
       sibuk(kirimKom, async () => {
         const { data, error } = await db.from('comments').insert({ post_id: id, isi })
-          .select('id,isi,created_at,author_id,profiles(nama,username)').single();
+          .select('id,isi,created_at,author_id,profiles!author_id(nama,username)').single();
         if (error) throw error;
         daftarKom.append(kartuKom(data)); kosongKom.hidden = true; inKom.value = '';
       });
