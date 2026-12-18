@@ -16,46 +16,76 @@ html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:500 16px/1.5 'Plus Jakarta Sans',system-ui,sans-serif;
   padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
 main{max-width:480px;margin:0 auto;padding:24px 20px 48px}
-.layar{display:flex;flex-direction:column;gap:14px}
-.layar[hidden],[hidden]{display:none!important}
-h1,h2,p{margin:0}
+body[data-nav] main{padding-bottom:112px}
+section{display:flex;flex-direction:column;gap:14px}
+[hidden]{display:none!important}
+h1,h2,h3,p{margin:0}
 h1{font-size:44px;line-height:1.1;font-weight:800}
 h2{font-size:28px;line-height:1.15;font-weight:800}
+h3{font-size:20px;line-height:1.25;font-weight:800}
 .muted{color:var(--mute)}
+.baris{display:flex;align-items:center;gap:10px}
+.baris.rata{justify-content:space-between}
 .logo{width:96px;height:96px;margin:32px 0 8px;border-radius:32px;background:var(--mint);border:2px solid var(--ink);
   box-shadow:6px 6px 0 var(--ink);transform:rotate(-6deg);display:grid;place-items:center;font-size:56px;font-weight:800}
 label{display:flex;flex-direction:column;gap:6px;font-weight:700;font-size:13px}
-input,textarea{width:100%;border:2px solid var(--ink);border-radius:16px;padding:0 16px;font:500 16px 'Plus Jakarta Sans',system-ui,sans-serif;background:#fff;color:var(--ink)}
-input{height:52px}
+input,textarea,select{width:100%;border:2px solid var(--ink);border-radius:16px;padding:0 16px;font:500 16px 'Plus Jakarta Sans',system-ui,sans-serif;background:#fff;color:var(--ink)}
+input,select{height:52px}
 textarea{min-height:96px;padding:12px 16px;resize:vertical}
 button{min-height:48px;padding:0 18px;border:2px solid var(--ink);border-radius:999px;background:var(--mint);color:var(--ink);
-  font:700 15px 'Plus Jakarta Sans',system-ui,sans-serif;cursor:pointer}
+  font:700 15px 'Plus Jakarta Sans',system-ui,sans-serif;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px}
 button.putih{background:#fff}
 button.sun{background:var(--sun)}
+button.kecil{min-height:44px;padding:0 14px;font-size:13px}
+button.polos{border:0;background:none;text-decoration:underline;font-weight:700;min-height:44px;padding:0 6px}
 button:disabled{opacity:.55;cursor:progress}
 :focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 6px;margin:0 -2px}
+.chips button{flex:none}
+.chips button[aria-pressed=true]{background:var(--ink);color:#fff}
 .kartu{background:var(--mint);border:2px solid var(--ink);border-radius:28px;padding:20px;display:flex;flex-direction:column;gap:8px}
 .avatar{width:80px;height:80px;border-radius:50%;background:var(--sun);border:2px solid var(--ink);display:grid;place-items:center;font-size:32px;font-weight:800}
+.avatar.k{width:36px;height:36px;flex:none;font-size:15px;background:var(--mint)}
 .stat{display:flex;gap:10px}
 .stat div{flex:1;background:#fff;border:2px solid var(--ink);border-radius:18px;padding:10px;text-align:center;font-size:12px}
 .stat b{display:block;font-size:22px;font-weight:800}
 .form{background:#fff;border:2px solid var(--ink);border-radius:24px;padding:16px;display:flex;flex-direction:column;gap:12px;box-shadow:4px 4px 0 var(--ink)}
-#pesan{position:fixed;left:16px;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));max-width:448px;margin:0 auto;z-index:5;
+details.form summary{font-weight:800;font-size:18px;min-height:32px;cursor:pointer}
+details.form[open] summary{margin-bottom:12px}
+.post{background:#fff;border:2px solid var(--ink);border-radius:24px;padding:16px;display:flex;flex-direction:column;gap:8px;box-shadow:4px 4px 0 var(--ink);cursor:pointer}
+.post.alt{background:var(--soft)}
+.post .judul{font-size:19px;font-weight:800;line-height:1.25}
+.post .cuplikan{color:var(--mute);font-size:14px;line-height:1.6;overflow-wrap:anywhere}
+.label{align-self:flex-start;background:var(--sun);border-radius:999px;padding:2px 12px;font-weight:700;font-size:12px}
+.isi{font-size:17px;line-height:1.75;white-space:pre-wrap;overflow-wrap:anywhere}
+.komen{background:var(--soft);border-radius:20px;padding:12px 14px;display:flex;flex-direction:column;gap:2px;overflow-wrap:anywhere}
+#judulTulis{border:0;border-bottom:3px solid var(--mint);border-radius:0;background:transparent;height:56px;font-size:22px;font-weight:800;padding:0}
+#isiTulis{min-height:280px;border-radius:24px;padding:18px;line-height:1.7}
+nav{position:fixed;left:0;right:0;bottom:0;z-index:4;background:var(--bg);border-top:2px solid var(--ink);
+  padding:10px 16px calc(10px + env(safe-area-inset-bottom))}
+nav div{max-width:480px;margin:0 auto;display:flex;gap:10px}
+nav button{flex:1;background:#fff;padding:0}
+nav button[aria-current=page]{background:var(--mint)}
+#pesan{position:fixed;left:16px;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));max-width:448px;margin:0 auto;z-index:6;
   padding:14px 16px;border:2px solid var(--ink);border-radius:16px;background:var(--soft);font-weight:700}
+body[data-nav] #pesan{bottom:calc(96px + env(safe-area-inset-bottom))}
 #pesan.galat{background:#fff;color:var(--err);border-color:var(--err)}
-@media (prefers-reduced-motion:no-preference){.layar:not([hidden]){animation:masuk .25s ease-out}@keyframes masuk{from{opacity:0}to{opacity:1}}}
+dialog{border:2px solid var(--ink);border-radius:24px;padding:20px;width:calc(100% - 32px);max-width:420px;background:var(--bg);color:var(--ink)}
+dialog::backdrop{background:rgba(15,46,44,.5)}
+dialog form{display:flex;flex-direction:column;gap:12px}
+@media (prefers-reduced-motion:no-preference){section:not([hidden]){animation:masuk .25s ease-out}@keyframes masuk{from{opacity:0}to{opacity:1}}}
 </style>
 </head>
 <body>
 <main>
 
-<section id="siap" class="layar"><p class="muted">Memuat…</p></section>
+<section id="siap"><p class="muted">Memuat…</p></section>
 
-<section id="masuk" class="layar" hidden>
+<section id="masuk" hidden>
   <div class="logo" aria-hidden="true">M</div>
   <h1>Marburas</h1>
   <p class="muted">Tulis ceritamu. Temukan orang yang sefrekuensi.</p>
-  <form id="formMasuk" class="layar" novalidate>
+  <form id="formMasuk" novalidate style="display:flex;flex-direction:column;gap:14px">
     <label id="barisNama" hidden>Nama<input id="nama" autocomplete="name" maxlength="50"></label>
     <label>Email<input id="email" type="email" autocomplete="email" inputmode="email" placeholder="kamu@email.com"></label>
     <label>Kata sandi<input id="sandi" type="password" autocomplete="current-password" placeholder="Minimal 8 karakter"></label>
@@ -64,7 +94,29 @@ button:disabled{opacity:.55;cursor:progress}
   <button id="ganti" class="sun" type="button">Belum punya akun? Daftar</button>
 </section>
 
-<section id="profil" class="layar" hidden>
+<section id="beranda" hidden>
+  <h2>Marburas</h2>
+  <div class="chips" id="chipTimeline" role="group" aria-label="Saring tulisan"></div>
+  <div id="daftar" style="display:flex;flex-direction:column;gap:16px"></div>
+  <p id="kosong" class="muted" hidden></p>
+  <button id="lagi" class="putih" type="button" hidden>Muat lagi</button>
+</section>
+
+<section id="tulis" hidden>
+  <div class="baris rata">
+    <button id="batalTulis" class="putih" type="button">Batal</button>
+    <button id="bTerbit" type="button">Terbitkan</button>
+  </div>
+  <h2 id="hTulis">Lagi mikirin apa?</h2>
+  <div class="chips" id="chipKat" role="group" aria-label="Kategori"></div>
+  <input id="judulTulis" aria-label="Judul" placeholder="Judul tulisanmu" maxlength="120">
+  <textarea id="isiTulis" aria-label="Isi tulisan" placeholder="Mulai dari satu kalimat saja…" maxlength="20000"></textarea>
+  <button id="bDraf" class="sun" type="button">Simpan draf</button>
+</section>
+
+<section id="detail" hidden></section>
+
+<section id="profil" hidden>
   <div class="kartu">
     <div class="avatar" id="inisial" aria-hidden="true"></div>
     <h2 id="tNama"></h2>
@@ -77,55 +129,143 @@ button:disabled{opacity:.55;cursor:progress}
     <div><b id="nPengikut">0</b>Pengikut</div>
     <div><b id="nMengikuti">0</b>Mengikuti</div>
   </div>
-  <form id="formProfil" class="form" novalidate>
-    <h2 style="font-size:20px">Ubah profil</h2>
-    <label>Nama<input id="eNama" maxlength="50" autocomplete="name"></label>
-    <label>Username<input id="eUser" maxlength="30" autocapitalize="none" autocomplete="username"></label>
-    <label>Profesi atau hobi<input id="eProfesi" maxlength="50"></label>
-    <label>Bio<textarea id="eBio" maxlength="200"></textarea></label>
-    <button id="simpan" type="submit">Simpan profil</button>
-  </form>
+  <div class="chips" id="chipSaya" role="group" aria-label="Tulisanku"></div>
+  <div id="daftarSaya" style="display:flex;flex-direction:column;gap:12px"></div>
+  <details class="form">
+    <summary>Ubah profil</summary>
+    <form id="formProfil" novalidate style="display:flex;flex-direction:column;gap:12px">
+      <label>Nama<input id="eNama" maxlength="50" autocomplete="name"></label>
+      <label>Username<input id="eUser" maxlength="30" autocapitalize="none" autocomplete="username"></label>
+      <label>Profesi atau hobi<input id="eProfesi" maxlength="50"></label>
+      <label>Bio<textarea id="eBio" maxlength="200"></textarea></label>
+      <button id="simpan" type="submit">Simpan profil</button>
+    </form>
+  </details>
   <button id="keluar" class="putih" type="button">Keluar</button>
+  <button id="hapusAkun" class="polos" type="button">Hapus akun saya</button>
 </section>
 
 </main>
+
+<nav id="nav" hidden aria-label="Menu utama"><div id="navIsi"></div></nav>
 <div id="pesan" role="status" aria-live="polite" hidden></div>
+
+<dialog id="dLapor">
+  <form method="dialog" id="formLapor">
+    <h3 id="judulLapor">Laporkan</h3>
+    <label>Alasan
+      <select id="alasan">
+        <option>Spam atau iklan</option>
+        <option>Kata kasar atau pelecehan</option>
+        <option>Plagiat</option>
+        <option>Konten tidak pantas</option>
+        <option>Lainnya</option>
+      </select>
+    </label>
+    <label>Keterangan (opsional)<textarea id="ketLapor" maxlength="400"></textarea></label>
+    <div class="baris rata">
+      <button type="button" id="batalLapor" class="putih">Batal</button>
+      <button type="submit" id="kirimLapor">Kirim laporan</button>
+    </div>
+  </form>
+</dialog>
 
 <script src="config.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.js"></script>
 <script>
 const $ = id => document.getElementById(id);
 const CFG = window.MARBURAS || {};
+const KAT = ['cerpen', 'puisi', 'opini', 'karier'];
+const NAMA_KAT = { cerpen: 'Cerpen', puisi: 'Puisi', opini: 'Opini', karier: 'Karier' };
 
-function tampil(id){ document.querySelectorAll('.layar').forEach(s => { if (s.tagName === 'SECTION') s.hidden = s.id !== id; }); }
-function toast(teks, galat){
+/* ---------- alat kecil ---------- */
+const h = (tag, props = {}, ...kids) => {
+  const e = document.createElement(tag);
+  for (const [k, v] of Object.entries(props)) {
+    if (k === 'class') e.className = v;
+    else if (k === 'html') e.innerHTML = v; // hanya untuk ikon bawaan kita
+    else if (k.startsWith('on')) e.addEventListener(k.slice(2), v);
+    else if (v !== false && v != null) e.setAttribute(k, v === true ? '' : v);
+  }
+  for (const c of kids.flat()) if (c != null && c !== false) e.append(c);
+  return e;
+};
+const svg = (d, fill) => `<svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="${fill}" stroke="#0F2E2C" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">${d}</svg>`;
+const IK = {
+  beranda: svg('<path d="M3 11l9-8 9 8v10h-6v-6H9v6H3z"/>', '#FFB347'),
+  tulis: svg('<path d="M4 20l1-5L16 4l4 4L9 19z"/>', '#FFE66D'),
+  profil: svg('<circle cx="12" cy="8" r="4"/><path d="M4 21c0-10 16-10 16 0z"/>', '#B69CFF'),
+  hati: f => svg('<path d="M12 21C-4 11 5-1 12 7c7-8 16 4 0 14z"/>', f ? '#FF6B8A' : '#FFFFFF'),
+  komen: svg('<path d="M4 4h16v13H10l-6 4z"/>', '#6EC6FF')
+};
+const tgl = s => s ? new Date(s).toLocaleDateString('id-ID', { day: 'numeric', month: 'short', year: 'numeric' }) : '';
+const inisial = n => (n || '?').trim().charAt(0).toUpperCase();
+
+function toast(teks, galat) {
   const t = $('pesan'); clearTimeout(toast.k);
   t.textContent = teks || ''; t.className = galat ? 'galat' : ''; t.hidden = !teks;
   if (teks) toast.k = setTimeout(() => { t.hidden = true; }, 5000);
 }
-function terjemah(e){
+function terjemah(e) {
   const m = (e && e.message) || '';
   if (/invalid login/i.test(m)) return 'Email atau kata sandi salah.';
   if (/already registered/i.test(m)) return 'Email ini sudah terdaftar. Coba masuk.';
   if (/valid email|invalid format/i.test(m)) return 'Format email belum benar.';
   if (/rate limit/i.test(m)) return 'Terlalu banyak percobaan. Tunggu sebentar lalu coba lagi.';
   if (/fetch|network/i.test(m)) return 'Tidak ada koneksi. Periksa internetmu.';
-  if (e && e.code === '23505') return 'Username ini sudah dipakai.';
-  if (e && e.code === '23514') return 'Isi profil belum sesuai aturan.';
+  if (e && e.code === '23505') return 'Data ini sudah ada (misalnya username sudah dipakai).';
+  if (e && e.code === '23514') return 'Isi belum sesuai aturan. Judul dan isi wajib terisi untuk menerbitkan.';
+  if (e && e.code === '42501') return 'Kamu tidak punya izin untuk aksi ini.';
   return m || 'Terjadi kesalahan. Coba lagi.';
 }
-async function sibuk(tombol, aksi){
-  tombol.disabled = true;
-  try { await aksi(); } catch (e) { toast(terjemah(e), true); } finally { tombol.disabled = false; }
+async function sibuk(tombol, aksi) {
+  if (tombol) tombol.disabled = true;
+  try { await aksi(); } catch (e) { toast(terjemah(e), true); } finally { if (tombol) tombol.disabled = false; }
 }
+const chipBaris = (wadah, daftar, aktif, pilih) => {
+  wadah.replaceChildren(...daftar.map(([nilai, teks]) =>
+    h('button', { class: 'putih kecil', type: 'button', 'aria-pressed': String(nilai === aktif), onclick: () => pilih(nilai) }, teks)));
+};
 
 if (!CFG.url || CFG.url.includes('PROJECT_ID') || !window.supabase) {
-  tampil('siap');
   $('siap').innerHTML = '<h2>Belum siap</h2><p class="muted">Isi URL dan publishable key Supabase di file config.js, lalu muat ulang.</p>';
 } else {
   const db = window.supabase.createClient(CFG.url, CFG.key);
-  let daftar = false, uidAktif = null, profil = null;
+  let uid = null;
+  let tl = { filter: 'semua', page: 0, tok: 0 };
+  let tulisState = { id: null, kat: 'cerpen', status: 'draf' };
+  let tabSaya = 'terbit';
+  let profilSaya = null;
+  let laporTarget = null;
 
+  /* ---------- navigasi ---------- */
+  const LAYAR = ['siap', 'masuk', 'beranda', 'tulis', 'detail', 'profil'];
+  function tampil(id) { LAYAR.forEach(s => { $(s).hidden = s !== id; }); }
+
+  function buatNav() {
+    $('navIsi').replaceChildren(...[['beranda', 'Beranda'], ['tulis', 'Tulis'], ['profil', 'Profil']].map(([v, label]) =>
+      h('button', { type: 'button', 'aria-label': label, 'data-v': v, html: IK[v], onclick: () => go(v) })));
+  }
+  function go(v, arg, push = true) {
+    if (push) history.pushState({ v, arg }, '');
+    tampil(v);
+    const dalamNav = ['beranda', 'tulis', 'profil'].includes(v);
+    $('nav').hidden = false;
+    document.body.dataset.nav = '1';
+    $('navIsi').querySelectorAll('button').forEach(b => b.toggleAttribute('aria-current', dalamNav && b.dataset.v === v));
+    if (dalamNav) $('navIsi').querySelector(`[data-v="${v}"]`).setAttribute('aria-current', 'page');
+    else $('navIsi').querySelectorAll('button').forEach(b => b.removeAttribute('aria-current'));
+    window.scrollTo(0, 0);
+    if (v === 'beranda') aman(muatBeranda)(true);
+    if (v === 'tulis') aman(siapTulis)(arg);
+    if (v === 'profil') aman(muatProfil)();
+    if (v === 'detail') aman(muatDetail)(arg);
+  }
+  window.addEventListener('popstate', e => { if (uid) { const s = e.state || { v: 'beranda' }; go(s.v, s.arg, false); } });
+  const aman = f => async (...a) => { try { return await f(...a); } catch (e) { toast(terjemah(e), true); } };
+
+  /* ---------- masuk dan daftar ---------- */
+  let daftar = false;
   $('ganti').addEventListener('click', () => {
     daftar = !daftar;
     $('barisNama').hidden = !daftar;
@@ -133,7 +273,6 @@ if (!CFG.url || CFG.url.includes('PROJECT_ID') || !window.supabase) {
     $('ganti').textContent = daftar ? 'Sudah punya akun? Masuk' : 'Belum punya akun? Daftar';
     $('sandi').autocomplete = daftar ? 'new-password' : 'current-password';
   });
-
   $('formMasuk').addEventListener('submit', ev => {
     ev.preventDefault();
     const email = $('email').value.trim(), sandi = $('sandi').value, nama = $('nama').value.trim();
@@ -153,32 +292,263 @@ if (!CFG.url || CFG.url.includes('PROJECT_ID') || !window.supabase) {
     });
   });
 
-  function isiProfil(p){
-    profil = p;
-    $('inisial').textContent = (p.nama || '?').trim().charAt(0).toUpperCase();
-    $('tNama').textContent = p.nama;
-    $('tUser').textContent = '@' + p.username;
+  /* ---------- suka ---------- */
+  function tombolSuka(postId, s) {
+    const b = h('button', { class: 'putih kecil', type: 'button' });
+    const gambar = () => {
+      b.setAttribute('aria-label', s.liked ? 'Batal suka' : 'Suka');
+      b.setAttribute('aria-pressed', String(s.liked));
+      b.replaceChildren(h('span', { html: IK.hati(s.liked), style: 'display:flex' }), String(s.count));
+    };
+    b.addEventListener('click', async ev => {
+      ev.stopPropagation();
+      const sebelum = { ...s };
+      s.liked = !s.liked; s.count += s.liked ? 1 : -1; gambar();
+      const { error } = s.liked
+        ? await db.from('likes').insert({ post_id: postId })
+        : await db.from('likes').delete().eq('post_id', postId).eq('user_id', uid);
+      if (error) { Object.assign(s, sebelum); gambar(); toast(terjemah(error), true); }
+    });
+    gambar();
+    return b;
+  }
+
+  /* ---------- timeline ---------- */
+  function kartu(p, liked, i) {
+    const s = { liked, count: p.likes?.[0]?.count ?? 0 };
+    const nama = p.profiles?.nama || 'Pengguna';
+    const potong = (p.isi || '').replace(/\s+/g, ' ').slice(0, 140);
+    return h('article', { class: 'post' + (i % 2 ? ' alt' : ''), onclick: () => go('detail', p.id) },
+      h('div', { class: 'baris' }, h('div', { class: 'avatar k', 'aria-hidden': 'true' }, inisial(nama)),
+        h('div', {}, h('div', { style: 'font-weight:700;font-size:13px' }, nama),
+          h('div', { class: 'muted', style: 'font-size:12px' }, tgl(p.terbit_at)))),
+      h('span', { class: 'label' }, NAMA_KAT[p.kategori] || p.kategori),
+      h('button', { class: 'polos', type: 'button', style: 'text-align:left;justify-content:flex-start;text-decoration:none;padding:0;min-height:0', onclick: ev => { ev.stopPropagation(); go('detail', p.id); } },
+        h('span', { class: 'judul' }, p.judul)),
+      h('p', { class: 'cuplikan' }, potong + (p.isi && p.isi.length > 140 ? '…' : '')),
+      h('div', { class: 'baris' }, tombolSuka(p.id, s),
+        h('span', { class: 'baris muted', style: 'gap:4px;font-weight:700', 'aria-label': 'Jumlah komentar' },
+          h('span', { html: IK.komen, style: 'display:flex' }), String(p.comments?.[0]?.count ?? 0))));
+  }
+
+  function renderChipTimeline() {
+    chipBaris($('chipTimeline'), [['semua', 'Untukmu'], ['diikuti', 'Diikuti'], ...KAT.map(k => [k, NAMA_KAT[k]])], tl.filter,
+      v => { tl.filter = v; renderChipTimeline(); aman(muatBeranda)(true); });
+  }
+  async function muatBeranda(reset) {
+    if (reset) { tl.page = 0; tl.tok++; $('daftar').replaceChildren(); renderChipTimeline(); }
+    const tok = tl.tok;
+    $('lagi').hidden = true; $('kosong').hidden = true;
+    let q = db.from('posts')
+      .select('id,judul,isi,kategori,terbit_at,author_id,profiles(nama,username),likes(count),comments(count)')
+      .eq('status', 'terbit').order('terbit_at', { ascending: false })
+      .range(tl.page * 10, tl.page * 10 + 9);
+    if (KAT.includes(tl.filter)) q = q.eq('kategori', tl.filter);
+    if (tl.filter === 'diikuti') {
+      const { data: f, error: e } = await db.from('follows').select('following_id').eq('follower_id', uid);
+      if (e) throw e;
+      if (!f.length) { $('kosong').textContent = 'Kamu belum mengikuti siapa pun. Buka tulisan seseorang lalu tekan Ikuti.'; $('kosong').hidden = false; return; }
+      q = q.in('author_id', f.map(x => x.following_id));
+    }
+    const { data, error } = await q;
+    if (error) throw error;
+    if (tok !== tl.tok) return;
+    let sukaSaya = new Set();
+    if (data.length) {
+      const { data: l } = await db.from('likes').select('post_id').eq('user_id', uid).in('post_id', data.map(p => p.id));
+      sukaSaya = new Set((l || []).map(x => x.post_id));
+    }
+    if (tok !== tl.tok) return;
+    const mulai = $('daftar').children.length;
+    data.forEach((p, i) => $('daftar').append(kartu(p, sukaSaya.has(p.id), mulai + i)));
+    tl.page++;
+    $('lagi').hidden = data.length < 10;
+    if (!$('daftar').children.length) {
+      $('kosong').textContent = 'Belum ada tulisan di sini. Jadilah yang pertama menulis.'; $('kosong').hidden = false;
+    }
+  }
+  $('lagi').addEventListener('click', () => sibuk($('lagi'), () => muatBeranda(false)));
+
+  /* ---------- tulis ---------- */
+  function renderChipKat() {
+    chipBaris($('chipKat'), KAT.map(k => [k, NAMA_KAT[k]]), tulisState.kat, v => { tulisState.kat = v; renderChipKat(); });
+  }
+  async function siapTulis(id) {
+    tulisState = { id: null, kat: 'cerpen', status: 'draf' };
+    $('judulTulis').value = ''; $('isiTulis').value = '';
+    $('hTulis').textContent = 'Lagi mikirin apa?';
+    $('bDraf').hidden = false; $('bTerbit').textContent = 'Terbitkan';
+    if (id) {
+      const { data: p, error } = await db.from('posts').select('id,judul,isi,kategori,status').eq('id', id).single();
+      if (error) throw error;
+      tulisState = { id: p.id, kat: p.kategori, status: p.status };
+      $('judulTulis').value = p.judul; $('isiTulis').value = p.isi;
+      $('hTulis').textContent = 'Ubah tulisan';
+      if (p.status === 'terbit') { $('bDraf').hidden = true; $('bTerbit').textContent = 'Simpan perubahan'; }
+    }
+    renderChipKat();
+  }
+  function simpanTulisan(status, tombol) {
+    const judul = $('judulTulis').value.trim(), isi = $('isiTulis').value.trim();
+    if (status === 'terbit' && (!judul || !isi)) return toast('Judul dan isi wajib diisi untuk menerbitkan.', true);
+    if (!judul && !isi) return toast('Tulis sesuatu dulu.', true);
+    sibuk(tombol, async () => {
+      const muatan = { judul, isi, kategori: tulisState.kat, status };
+      const { error } = tulisState.id
+        ? await db.from('posts').update(muatan).eq('id', tulisState.id)
+        : await db.from('posts').insert(muatan);
+      if (error) throw error;
+      toast(status === 'terbit' ? 'Tulisan terbit.' : 'Draf tersimpan.');
+      tabSaya = status === 'terbit' ? 'terbit' : 'draf';
+      go('profil');
+    });
+  }
+  $('bTerbit').addEventListener('click', () => simpanTulisan('terbit', $('bTerbit')));
+  $('bDraf').addEventListener('click', () => simpanTulisan('draf', $('bDraf')));
+  $('batalTulis').addEventListener('click', () => history.back());
+
+  /* ---------- detail tulisan ---------- */
+  async function muatDetail(id) {
+    const c = $('detail');
+    c.replaceChildren(h('p', { class: 'muted' }, 'Memuat…'));
+    const { data: p, error } = await db.from('posts')
+      .select('id,judul,isi,kategori,status,terbit_at,author_id,profiles(id,nama,username)').eq('id', id).single();
+    if (error) { c.replaceChildren(h('p', {}, 'Tulisan tidak ditemukan atau sudah dihapus.'), h('button', { class: 'putih', onclick: () => history.back() }, 'Kembali')); return; }
+    const [lk, kom, ik] = await Promise.all([
+      db.from('likes').select('user_id', { count: 'exact' }).eq('post_id', id),
+      db.from('comments').select('id,isi,created_at,author_id,profiles(nama,username)').eq('post_id', id).order('created_at'),
+      p.author_id === uid ? { data: null } : db.from('follows').select('follower_id').eq('follower_id', uid).eq('following_id', p.author_id)
+    ]);
+    const milik = p.author_id === uid;
+    const nama = p.profiles?.nama || 'Pengguna';
+    const s = { liked: (lk.data || []).some(x => x.user_id === uid), count: lk.count ?? 0 };
+    let mengikuti = !!(ik.data && ik.data.length);
+
+    const btnIkut = h('button', { type: 'button', class: 'kecil', style: 'margin-left:auto' });
+    const gambarIkut = () => { btnIkut.textContent = mengikuti ? 'Mengikuti' : 'Ikuti'; btnIkut.classList.toggle('putih', mengikuti); btnIkut.setAttribute('aria-pressed', String(mengikuti)); };
+    btnIkut.addEventListener('click', () => sibuk(btnIkut, async () => {
+      const { error } = mengikuti
+        ? await db.from('follows').delete().eq('follower_id', uid).eq('following_id', p.author_id)
+        : await db.from('follows').insert({ following_id: p.author_id });
+      if (error) throw error;
+      mengikuti = !mengikuti; gambarIkut();
+    }));
+    gambarIkut();
+
+    const daftarKom = h('div', { style: 'display:flex;flex-direction:column;gap:10px' });
+    const kosongKom = h('p', { class: 'muted' }, 'Belum ada komentar. Mulai percakapan.');
+    const kartuKom = k => {
+      const el = h('div', { class: 'komen' },
+        h('div', { style: 'font-weight:700;font-size:13px' }, k.profiles?.nama || 'Pengguna'),
+        h('p', {}, k.isi),
+        h('div', { class: 'baris' }, h('span', { class: 'muted', style: 'font-size:12px' }, tgl(k.created_at)),
+          (k.author_id === uid || milik)
+            ? h('button', { class: 'polos kecil', type: 'button', style: 'margin-left:auto', onclick: () => sibuk(null, async () => {
+                const { error } = await db.from('comments').delete().eq('id', k.id); if (error) throw error;
+                el.remove(); kosongKom.hidden = daftarKom.children.length > 0; }) }, 'Hapus')
+            : h('button', { class: 'polos kecil', type: 'button', style: 'margin-left:auto', onclick: () => bukaLapor('comment', k.id, 'Laporkan komentar') }, 'Lapor')));
+      return el;
+    };
+    (kom.data || []).forEach(k => daftarKom.append(kartuKom(k)));
+    kosongKom.hidden = daftarKom.children.length > 0;
+
+    const inKom = h('input', { 'aria-label': 'Tulis komentar', placeholder: 'Tulis komentar…', maxlength: '1000', style: 'flex:1' });
+    const kirimKom = h('button', { type: 'button', 'aria-label': 'Kirim komentar', html: IK.komen });
+    kirimKom.addEventListener('click', () => {
+      const isi = inKom.value.trim(); if (!isi) return;
+      sibuk(kirimKom, async () => {
+        const { data, error } = await db.from('comments').insert({ post_id: id, isi })
+          .select('id,isi,created_at,author_id,profiles(nama,username)').single();
+        if (error) throw error;
+        daftarKom.append(kartuKom(data)); kosongKom.hidden = true; inKom.value = '';
+      });
+    });
+
+    c.replaceChildren(
+      h('div', { class: 'baris rata' },
+        h('button', { class: 'putih kecil', type: 'button', onclick: () => history.back() }, 'Kembali'),
+        milik ? h('button', { class: 'sun kecil', type: 'button', onclick: () => go('tulis', p.id) }, 'Ubah')
+              : h('div', { class: 'baris', style: 'gap:6px' },
+                  h('button', { class: 'putih kecil', type: 'button', onclick: () => bukaLapor('post', p.id, 'Laporkan tulisan') }, 'Lapor'),
+                  h('button', { class: 'putih kecil', type: 'button', onclick: () => {
+                    if (!confirm('Blokir ' + nama + '? Kalian tidak akan saling melihat tulisan dan komentar.')) return;
+                    sibuk(null, async () => { const { error } = await db.from('blocks').insert({ blocked_id: p.author_id }); if (error) throw error; toast('Pengguna diblokir.'); go('beranda'); });
+                  } }, 'Blokir'))),
+      p.status === 'draf' ? h('p', { class: 'label' }, 'Draf, hanya kamu yang melihat ini') : null,
+      h('span', { class: 'label' }, NAMA_KAT[p.kategori] || p.kategori),
+      h('h2', {}, p.judul),
+      h('div', { class: 'baris' }, h('div', { class: 'avatar k', 'aria-hidden': 'true' }, inisial(nama)),
+        h('div', {}, h('div', { style: 'font-weight:700' }, nama), h('div', { class: 'muted', style: 'font-size:12px' }, tgl(p.terbit_at))),
+        milik ? null : btnIkut),
+      h('div', { class: 'isi' }, p.isi),
+      h('div', { class: 'baris' }, tombolSuka(p.id, s)),
+      h('h3', {}, 'Komentar'),
+      daftarKom, kosongKom,
+      p.status === 'terbit' ? h('div', { class: 'baris' }, inKom, kirimKom) : null
+    );
+  }
+
+  /* ---------- lapor ---------- */
+  function bukaLapor(tipe, id, judul) {
+    laporTarget = { tipe, id };
+    $('judulLapor').textContent = judul; $('ketLapor').value = '';
+    $('dLapor').showModal();
+  }
+  $('batalLapor').addEventListener('click', () => $('dLapor').close());
+  $('formLapor').addEventListener('submit', ev => {
+    ev.preventDefault();
+    const ket = $('ketLapor').value.trim();
+    const alasan = $('alasan').value + (ket ? ': ' + ket : '');
+    $('dLapor').close();
+    sibuk($('kirimLapor'), async () => {
+      const { error } = await db.from('reports').insert({ target_type: laporTarget.tipe, target_id: laporTarget.id, alasan });
+      if (error) throw error;
+      toast('Laporan terkirim. Terima kasih.');
+    });
+  });
+
+  /* ---------- profil ---------- */
+  function isiProfil(p) {
+    profilSaya = p;
+    $('inisial').textContent = inisial(p.nama);
+    $('tNama').textContent = p.nama; $('tUser').textContent = '@' + p.username;
     $('tProfesi').textContent = p.profesi || '';
-    $('tBio').textContent = p.bio || 'Belum ada bio. Ceritakan sedikit tentangmu di bawah.';
+    $('tBio').textContent = p.bio || 'Belum ada bio. Ceritakan sedikit tentangmu lewat Ubah profil.';
     $('eNama').value = p.nama; $('eUser').value = p.username;
     $('eProfesi').value = p.profesi || ''; $('eBio').value = p.bio || '';
   }
-
-  async function muatProfil(uid){
+  async function muatTulisanSaya() {
+    chipBaris($('chipSaya'), [['terbit', 'Tulisanku'], ['draf', 'Draf']], tabSaya, v => { tabSaya = v; aman(muatTulisanSaya)(); });
+    const { data, error } = await db.from('posts').select('id,judul,kategori,created_at,terbit_at')
+      .eq('author_id', uid).eq('status', tabSaya).order('created_at', { ascending: false });
+    if (error) throw error;
+    $('daftarSaya').replaceChildren(...(data.length ? data.map(p =>
+      h('div', { class: 'form', style: 'box-shadow:none;padding:14px' },
+        h('span', { class: 'label' }, NAMA_KAT[p.kategori] || p.kategori),
+        h('div', { class: 'judul', style: 'font-weight:800;overflow-wrap:anywhere' }, p.judul || '(tanpa judul)'),
+        h('div', { class: 'muted', style: 'font-size:12px' }, tgl(p.terbit_at || p.created_at)),
+        h('div', { class: 'baris' },
+          h('button', { class: 'kecil', type: 'button', onclick: () => go('detail', p.id) }, 'Buka'),
+          h('button', { class: 'sun kecil', type: 'button', onclick: () => go('tulis', p.id) }, 'Ubah'),
+          h('button', { class: 'putih kecil', type: 'button', onclick: ev => {
+            if (!confirm('Hapus tulisan ini? Tindakan ini tidak bisa dibatalkan.')) return;
+            sibuk(ev.currentTarget, async () => { const { error } = await db.from('posts').delete().eq('id', p.id); if (error) throw error; await muatTulisanSaya(); });
+          } }, 'Hapus')))
+    ) : [h('p', { class: 'muted' }, tabSaya === 'draf' ? 'Belum ada draf.' : 'Belum ada tulisan terbit. Tekan ikon pensil untuk mulai.')]));
+  }
+  async function muatProfil() {
     const { data, error } = await db.from('profiles').select('id,username,nama,bio,profesi').eq('id', uid).single();
     if (error) throw error;
     isiProfil(data);
-    const hit = (t, kolom) => db.from(t).select(kolom, { count: 'exact', head: true });
+    const hit = (t, k) => db.from(t).select(k, { count: 'exact', head: true });
     const [a, b, c] = await Promise.all([
       hit('posts', 'id').eq('author_id', uid).eq('status', 'terbit'),
       hit('follows', 'follower_id').eq('following_id', uid),
       hit('follows', 'following_id').eq('follower_id', uid)
     ]);
-    $('nTulisan').textContent = a.count ?? 0;
-    $('nPengikut').textContent = b.count ?? 0;
-    $('nMengikuti').textContent = c.count ?? 0;
+    $('nTulisan').textContent = a.count ?? 0; $('nPengikut').textContent = b.count ?? 0; $('nMengikuti').textContent = c.count ?? 0;
+    await muatTulisanSaya();
   }
-
   $('formProfil').addEventListener('submit', ev => {
     ev.preventDefault();
     const nama = $('eNama').value.trim(), username = $('eUser').value.trim().toLowerCase();
@@ -186,26 +556,38 @@ if (!CFG.url || CFG.url.includes('PROJECT_ID') || !window.supabase) {
     if (!/^[a-z0-9_]{3,30}$/.test(username)) return toast('Username 3-30 karakter: huruf kecil, angka, atau _.', true);
     sibuk($('simpan'), async () => {
       const baru = { nama, username, profesi: $('eProfesi').value.trim() || null, bio: $('eBio').value.trim() };
-      const { error } = await db.from('profiles').update(baru).eq('id', profil.id);
+      const { error } = await db.from('profiles').update(baru).eq('id', profilSaya.id);
       if (error) throw error;
-      isiProfil({ ...profil, ...baru });
+      isiProfil({ ...profilSaya, ...baru });
       toast('Profil tersimpan.');
     });
   });
-
   $('keluar').addEventListener('click', () => sibuk($('keluar'), async () => {
     const { error } = await db.auth.signOut(); if (error) throw error;
   }));
+  $('hapusAkun').addEventListener('click', () => {
+    if (!confirm('Hapus akunmu beserta semua tulisan, komentar, dan datamu secara permanen?')) return;
+    if (!confirm('Yakin? Ini tidak bisa dibatalkan.')) return;
+    sibuk($('hapusAkun'), async () => {
+      const { error } = await db.rpc('hapus_akun_saya'); if (error) throw error;
+      await db.auth.signOut({ scope: 'local' });
+      toast('Akunmu sudah dihapus.');
+    });
+  });
 
+  /* ---------- sesi ---------- */
+  buatNav();
   // Jangan memanggil Supabase langsung di dalam callback ini, makanya pakai setTimeout
   db.auth.onAuthStateChange((_event, session) => {
-    setTimeout(async () => {
-      if (!session) { uidAktif = null; profil = null; tampil('masuk'); return; }
-      if (session.user.id === uidAktif) return;
-      uidAktif = session.user.id;
-      tampil('profil');
-      try { await muatProfil(uidAktif); }
-      catch (e) { toast(terjemah(e), true); }
+    setTimeout(() => {
+      if (!session) {
+        uid = null; profilSaya = null; $('nav').hidden = true; delete document.body.dataset.nav;
+        tampil('masuk'); return;
+      }
+      if (session.user.id === uid) return;
+      uid = session.user.id;
+      history.replaceState({ v: 'beranda' }, '');
+      go('beranda', null, false);
     }, 0);
   });
 }
